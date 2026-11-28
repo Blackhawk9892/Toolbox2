@@ -2,7 +2,8 @@
 
 <!DOCTYPE html>
 <?php
-// Start the session
+//
+// Start session
 session_start();
 ?>
 <html lang="en">
@@ -856,13 +857,13 @@ $row = mysqli_fetch_array($result_set);
 
     
   </script>
-
+ 
    <?php
 $find = $_SESSION['find'];
 echo "<form action=\"service_training.php?find=$find\" method=\"post\">";
 
 ?>
-  
+   S
 <br />
 
 <h1><input type="submit" name="submit" value="Submit"/></h1>

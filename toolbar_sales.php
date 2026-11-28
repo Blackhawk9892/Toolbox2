@@ -19,7 +19,7 @@
 
 <body>
     <?php
-
+//
     //require_once("includes/constants.php");
     require("includes/connection.php");
 
@@ -213,17 +213,14 @@ $tb_descrip = 'Corporate Points';
 $mantenance_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
    }
 
-//###################################Sales Menu ########################################################################
-//$tb_program = 'interduction.php';
+//###################################Sales Menu test ########################################################################
+
+
 $tb_program = 'interduction.php?type=sales';
 $tb_descrip = "New customer";
 $sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
 
-/*
-$tb_program = 'phoneintro.php?type=incoming';
-$tb_descrip = "Incoming call";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-*/
+
 
 $tb_program = 'incoming_interduction.php?type=phone';
 $tb_descrip = "Incoming call";
@@ -245,52 +242,11 @@ $tb_program = 'service_interduction.php?type=service';
 $tb_descrip = "Service Customer";
 $sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
 
-/*
-
-
-
-
-$tb_program = 'phoneintro.php?type=price';
-$tb_descrip = "Callback left dealership because of price";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-
-
-$tb_program = 'phoneintro.php?type=payment';
-$tb_descrip = "Callback left dealership because of payment";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-
-
-$tb_program = 'phoneintro.php?type=vehicle';
-$tb_descrip = "Callback left dealership because of vehicle";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-
-
-$tb_program = 'phoneintro.php?type=know';
-$tb_descrip = "Callback don't know why they left the dealership";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-*/
-
-$tb_program = 'timesheet.php';
-$tb_descrip = "Time Sheet";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-/*
-$tb_program = 'time_codes.php';
-$tb_descrip = "Time Codes";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-*/
+ 
 $toolbar = 'yes';
 $tb_program = 'vehicle_worksheet.php';
 $tb_descrip = 'Worksheet';
 $sales_array[] = "<li><a href=$tb_program?toolbar=$toolbar>$tb_descrip</a></li>\n";
-/*
-$tb_program = 'research.php';
-$tb_descrip = "Load Research";
-$sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-
-$tb_program = 'vehicle_entry.php';
- $tb_descrip = 'Vehicle Entry';
-    $mantenance_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
-*/
 
 $tb_program = 'stock_num.php';
  $tb_descrip = 'Find Vehicle by Stock Number';

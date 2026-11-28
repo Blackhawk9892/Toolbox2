@@ -1,4 +1,7 @@
+
+
 <?php
+//
 // Start the session
 session_start();
 ?>
@@ -488,7 +491,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $typeVehicle_arr[] = "\n<option value=\"$place\">$place</option>\n";
 
 
-
+ 
 
     
 ?>

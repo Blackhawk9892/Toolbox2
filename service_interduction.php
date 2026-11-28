@@ -1,6 +1,9 @@
 
+
 text/x-generic interduction.php ( PHP script, ASCII text, with CRLF line terminators )
 <?php
+//
+// Start session
 session_start();
 ?>
 
@@ -428,7 +431,7 @@ echo "      </audio>";
         startRecordBtn.disabled = false;
       };
     });
-
+ 
     stopRecordBtn.addEventListener('click', () => {
       mediaRecorder.stop();
       stopRecordBtn.disabled = true;
