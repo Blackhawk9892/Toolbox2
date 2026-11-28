@@ -863,7 +863,7 @@ $find = $_SESSION['find'];
 echo "<form action=\"service_training.php?find=$find\" method=\"post\">";
 
 ?>
-   S
+   
 <br />
 
 <h1><input type="submit" name="submit" value="Submit"/></h1>
