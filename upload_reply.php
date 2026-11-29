@@ -413,7 +413,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $typeDriver_arr[] = "\n<option value=\"$place\">$place</option>\n";
 
                 $place = 'S-trade';
-                $recordType_arr[] = "\n<option value=\"$place\">$place</option>\n";
+                $typeDriver_arr[] = "\n<option value=\"$place\">$place</option>\n";
 
                 $place = 'S-week';
                 $typeDriver_arr[] = "\n<option value=\"$place\">$place</option>\n";

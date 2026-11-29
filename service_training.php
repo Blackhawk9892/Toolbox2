@@ -200,9 +200,10 @@ while($row = mysqli_fetch_array($result_set)){
    
     $cName =  $comp_product; 
 
-  
-    
-     $program = "home.php";
+    ////////////////PRODUCTION////////////////////////
+ // $testPage =   "home.php";
+   ///////////TEST/////////////////////////////////// 
+    $program = "home.php";
     $testPage =  test_production($program);
 
      if($cust_points  > $count ){
@@ -632,7 +633,7 @@ $row = mysqli_fetch_array($result_set);
     //$drive_reply = $_SESSION['drive_reply'];
   //  echo $drive_reply;
   
-  echo "<h1 style='background-color:White;'>Miles on trade-in</h1>";
+  echo "<h1 style='background-color:White;'>Morning or Afternoon</h1>";
   echo "    <audio controls>\n";
   echo "  <source src=\"$audio_location\" type=\"audio/mpeg\">\n";
   echo "      Your browser does not support the audio element.\n";
@@ -684,7 +685,7 @@ $row = mysqli_fetch_array($result_set);
     //$drive_reply = $_SESSION['drive_reply'];
   //  echo $drive_reply;
   
-  echo "<h1 style='background-color:White;'>earlier in the week or later in the week </h1>";
+  echo "<h1 style='background-color:White;'>Vehicle Worth</h1>";
   echo "    <audio controls>\n";
   echo "  <source src=\"$audio_location\" type=\"audio/mpeg\">\n";
   echo "      Your browser does not support the audio element.\n";
