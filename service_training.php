@@ -355,12 +355,12 @@ $row = mysqli_fetch_array($result_set);
     //$drive_reply = $_SESSION['drive_reply'];
   //  echo $drive_reply;
   
-  echo "<h1 style='background-color:White;'>The vehicle has been treating the customer</h1>";
+  echo "<h1 style='background-color:White;'>How long they owned vehicle</h1>";
   echo "    <audio controls>\n";
   echo "  <source src=\"$audio_location\" type=\"audio/mpeg\">\n";
   echo "      Your browser does not support the audio element.\n";
   echo "      </audio>";
-echo "<h3><a href=Not_Keeping.php?id=90 target=\"_blank\">Not happy with vehicle</a></h3>"; //Test
+//echo "<h3><a href=Not_Keeping.php?id=90 target=\"_blank\">Not happy with vehicle</a></h3>"; //Test
 //echo "<h3><a href=Not_Keeping.php?id=70 target=\"_blank\">Not happy with vehicle</a></h3>"; // production 
    }
   
@@ -409,19 +409,19 @@ $row = mysqli_fetch_array($result_set);
     //$drive_reply = $_SESSION['drive_reply'];
   //  echo $drive_reply;
  
-  echo "<h1 style='background-color:White;'>What cusomer like most about his vehicle </h1>";
+  echo "<h1 style='background-color:White;'>Been treating </h1>";
   echo "    <audio controls>\n";
   echo "  <source src=\"$audio_location\" type=\"audio/mpeg\">\n";
   echo "      Your browser does not support the audio element.\n";
   echo "      </audio>";
 
 //////////////// TEST///////////////////////////////////
-
+/*
 echo "<h3><a href=Not_Keeping.php?id=91 target=\"_blank\">Not Interested</a></h3>";
 echo "<h3><a href=Not_Keeping.php?id=92 target=\"_blank\">Not Buying Right Now</a></h3>";
 echo "<h3><a href=Not_Keeping.php?id=93 target=\"_blank\">Vehicle Is Paid Off</a></h3>";
 echo "<h3><a href=Not_Keeping.php?id=94 target=\"_blank\">Just Send Me Some Informationd</a></h3>";
-
+*/
 ///////////////////////////PRODUCTION
 /*
 echo "<h3><a href=Not_Keeping.php?id=71 target=\"_blank\">Not Interested</a></h3>";
@@ -475,7 +475,7 @@ $row = mysqli_fetch_array($result_set);
     //$drive_reply = $_SESSION['drive_reply'];
   //  echo $drive_reply;
   
-  echo "<h1 style='background-color:White;'>The vehicle has been treating the customer</h1>";
+  echo "<h1 style='background-color:White;'>Reason for buying last vehicle</h1>";
   echo "    <audio controls>\n";
   echo "  <source src=\"$audio_location\" type=\"audio/mpeg\">\n";
   echo "      Your browser does not support the audio element.\n";
@@ -527,7 +527,7 @@ $row = mysqli_fetch_array($result_set);
     //$drive_reply = $_SESSION['drive_reply'];
   //  echo $drive_reply;
   
-  echo "<h1 style='background-color:White;'>The vehicle has been treating the customer</h1>";
+  echo "<h1 style='background-color:White;'>Things they would change</h1>";
   echo "    <audio controls>\n";
   echo "  <source src=\"$audio_location\" type=\"audio/mpeg\">\n";
   echo "      Your browser does not support the audio element.\n";
