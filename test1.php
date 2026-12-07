@@ -46,10 +46,11 @@ session_start();
 
     if(isset($_SESSION['message'])){
         $value = $_SESSION['message'];
-        echo "<div class=\"errors\">$value</div>";
+    
         unset($_SESSION['message']);
     }
-    $colors_array = array("Blue","Black","Brown","Gray","Green","Indigo","Orenge","Pink","Purple","Red","White","Yellow");
+    $colors_array = array("Blue","Black","Brown","Gold","Gray","Green","Indigo","Orenge","Pink","Purple","Red","Silver","White","Yellow");
+    $avoid_colors_array = array("BlueA","BlackA","BrownA","GoldA","GrayA","GreenA","IndigoA","OrengeA","PinkA","PurpleA","RedA","SilverA","WhiteA","YellowA");
     ////////////////////////////Employee Info////////////////////////////////////
 //                     
 if(isset($_COOKIE["userId"])){
@@ -83,7 +84,7 @@ if(isset($_COOKIE["userId"])){
     //$dealer_phone = $row['dealer_phone'];
     $dealer_group = $row['comp_group'];
 
-       
+       $test = '';
     
     if(isset($_GET['find'])){
         $_SESSION['find'] = $_GET['find'];
@@ -168,9 +169,7 @@ $equip = '';
          }else{
             $veh_array[] = $equip;
          }
-         echo " Color: " . $colorA;
-         echo " Equip: " . $equip;
-
+      
         
          $_SESSION['vehicle'] = $veh_array;
          $value = "Information has been sent to Upload Reply Recording page. Close this page and reload  Upload Reply Recording page.";
@@ -224,7 +223,7 @@ if(isset($_POST['submit'])){
    if(isset($_POST['typeVehicle'])){
     $typeVehicle = $_POST['typeVehicle'];
   }else{
-    $errors = 'A Vehicle Type must be selected';
+   
   }
 
    
@@ -234,9 +233,14 @@ if(isset($_POST['submit'])){
           echo "<div class=\"errors\">$value</div>";
       }
   } else {
+  ////////////////////////////Vehicle Requirements////////////////////////////
 
+    $allpoins = 0;
+$totalPoints = 0;
+$points = 0;
     if(isset($_POST['price'])){
       $price = $_POST['price'];
+  
     }else{
       $price = 0;
       $_POST['price'] = 0;
@@ -263,7 +267,11 @@ if(isset($_POST['submit'])){
            or die('Query failed408: ' . mysqli_error($con));
 
    $row = mysqli_fetch_array($result_set);
-       $audio_reply = $row['audio_reply'];
+$audio_options = $row['audio_options'];
+$options = $audio_options;
+$audio_reply = $row['audio_reply'];
+       $audio_id = $row['audio_id'];
+  
        
        $audio_options1 = $row['audio_options'];
        $optionsPrim = explode(",",$audio_options1);
@@ -281,23 +289,102 @@ if(isset($_POST['submit'])){
        $audio_vehicle_type = $row['audio_vehicle_type'];
 
 
+
+
+
+if($price == 0 || $price == ''){
+       $points = $points + 0;
+      
+       }else{
        if($audio_price == $price){
-        $countPrice = 1;
+       
+        $points = $points +1;
        }else{
-        $countPrice = -1;
+        
+        $points = $points -1;
        }
+    }
 
+   $totalPoints = $totalPoints + $points;
+  $allpoins = $allpoins + $totalPoints;
+  $_SESSION['priceAnswer'] = ' PRICE, The Answer: ' . $audio_price . ' Your Answer: ' . $price . ' *** Points: ' . $points;
+ 
+
+ 
+   $points = 0;
+   
+  
+
+if($payment == 0 || $payment == ''){
+     $points = $points + 0;
+     
+       }else{
        if($audio_payment == $payment){
-        $countPayment = 1;
+      
+        $points = $points +1;
        }else{
-        $countPayment = -1;
+     
+        $points = $points -1;
        }
+     }
+    
+     $totalPoints = $totalPoints + $points;
+    
+ $_SESSION['paymentAnswer'] = ' PAYMENT, The Answer: ' . $audio_payment . ' Your Answer: ' . $payment . ' *** Points: ' . $points;
 
-       if($audio_miles == $miles){
-        $countMiles = 1;
+
+
+  $points = 0;
+  
+  
+
+if($miles == 0 || $miles == ''){
+     $points = $points + 0;
+      
        }else{
-        $countMiles = -1;
+       if($audio_miles == $miles){
+     
+       $points = $points +1;
+       }else{
+        
+        $points = $points -1;
        }
+     }
+     
+$totalPoints = $totalPoints + $points;  
+
+  $_SESSION['milesAnswer'] = ' MILES, The Answer: ' . $audio_miles . ' Your Answer: ' . $miles . ' *** Points: ' . $points;
+
+
+
+
+$points = 0;
+   
+
+  
+
+   if( $typeVehicle == ''){
+     $points = $points + 0;
+      
+       }else{
+       if($audio_vehicle_type == $typeVehicle){
+       
+        $points = +1;
+       }else{
+       
+        $points = $points-1;
+       }
+     }
+    
+$totalPoints = $totalPoints + $points;
+  
+  $_SESSION['vehicleType'] = ' VEHICLE TYPE, The Answer: ' . $audio_vehicle_type . ' Your Answer: ' . $typeVehicle . ' *** Points: ' . $points;
+ 
+
+
+
+  $_SESSION['points'] = 'Points For Vehicle Requirements: ' . $totalPoints;
+   $allpoins = $totalPoints;
 
 
 /////////////////////////////////////////////////////////////////////////////////////////
@@ -314,51 +401,137 @@ $count3 = 0;
                or die('Query failed408: ' . mysqli_error($con));
     
        $row = mysqli_fetch_array($result_set);
+           $audio_id  = $row['audio_id'];
            $audio_reply2 = $row['audio_reply'];
            $audio_options2 = $row['audio_options'];
-           $optionsSecond = explode(",",$audio_options2);
+          
+        
+$test = str_contains($audio_options2, "NONE");
 
-           foreach ($optionsSecond as $x) {
-            if($x == "None"){
-               continue;
-            }else{
-               $optionsPrim[] = $x;
-            }
+         if($test != 1){
+           $options .= $audio_options2;
+         
           }
+
+        
+
+         
+         
+          ///////////////////////////////////Preferred Colors////////////////////////////
+         
+$likeColor_array = explode(",",$audio_color_liked);
+$points = 0;
+
+$dislike = '';
+$like = '';
+$dislikePoints = 0;
+$likePoints = 0;
+$i=0;
 
           $colorP = '';
-          foreach ($colors_array as $x) {
-          
-            if(isset($_POST[$x])){
-             $newColor = $_POST[$x];
-             $colorP .= $newColor . ',';
-            }
+      
 
-           }
-           if(empty($colorP)){
-             $veh_array[] = 'None';
-          }else{
-            $veh_array[] = $colorP;
-          }
-     
-          $colorA = '';
-          foreach ($colors_array as $x) {
-             $x = $x . 'A';
-            if(isset($_POST[$x])){
-             $newColor = $_POST[$x];
-             $colorA .= $newColor . ',';
-            }
+      foreach ($colors_array as $x) {
+
+          if(isset($_POST[$x])){
+            $value = $_POST[$x];
+          $test = str_contains($audio_color_liked,$value);
+              
+
             
-           }
-           if(empty($colorA)){
-             $veh_array[] = 'None';
-          }else{
-            $veh_array[] = $colorA;
+           if($test == 1){
+                $like .= " " . $_POST[$x];
+                $likePoints = $likePoints + 1; 
+                 $points = $points + 1;
+            }else{
+                $dislikePoints = $dislikePoints - 1; 
+                $dislike .= " " . $_POST[$x]; 
+                $points = $points - 1;
+            }
+          }
           }
        
+          $i++;
+      
+    
+     
+      $_SESSION['likePoints1'] = 'Totals for Requested: ' . $likePoints ;
+     
+      $_SESSION['dislikePoints1'] = 'Totals for Not Requested: ' . $dislikePoints;
+      
+          $_SESSION['like1'] = 'Requested Colors: ' . $like ;
+         
+          $_SESSION['dislike1'] = ' Not Requested Colors: ' . $dislike;
+        
+          $_SESSION['points1'] = 'Points For Preferred Colors: ' . $points;
+           $totalPoints = $totalPoints + $points;
+           
+          $_SESSION['allColorsPreferred1'] = 'All  Preferred Colors: ' .  $audio_color_liked;
+$allpoins = $totalPoints + $totalPoints;
+////////////////////////////////Avoid Colors///////////////////////////////
 
+         
+$dislikeColor_array = explode(",",$audio_color_dislike);
+$points = 0;
 
-          $equip = '';
+$dislike = '';
+$like = '';
+$dislikePoints = 0;
+$likePoints = 0;
+$i=0;
+
+          $colorP = '';
+ 
+      foreach ($avoid_colors_array as $x) {
+
+          if(isset($_POST[$x])){
+           $value = $_POST[$x];
+      
+          $test = str_contains($audio_color_dislike,$value);
+              
+ 
+
+           
+
+         
+         
+              
+           if($test == 1){
+                $like .= " " . $_POST[$x];
+                $likePoints = $likePoints + 1; 
+                 $points = $points + 1;
+            }else{
+                $dislikePoints = $dislikePoints - 1; 
+                $dislike .= " " . $_POST[$x]; 
+                $points = $points - 1;
+            }
+          }
+          
+          
+       
+          
+      }
+    
+      
+      $_SESSION['likePoints2'] = 'Totals For Requested: ' . $likePoints;
+     
+      $_SESSION['dislikePoints2'] = 'Totals For Not Requested: ' . $dislikePoints;
+         
+          $_SESSION['like2'] = 'Requested Colors: ' . $like;
+         
+          $_SESSION['dislike2'] = 'Not Requested Colors: ' . $dislike;
+           $_SESSION['points2'] = 'Points For Avoid Colors: ' . $points;
+        
+          $_SESSION['allColorsAvoid2'] = 'All Colors To Avoid: ' . $audio_color_dislike;
+$allpoins = $totalPoints + $totalPoints;
+
+          //////////////////////////////////Equipment///////////////////////////////////////////////////
+$test = '';
+$points = 0;
+$tOptions = '';
+  $equip = '';
+  $rightAnswer = '';
+  $wrongAnswer = '';
           $query = "SELECT * ";
           $query .= "FROM code_equip ";
          // $query .= "WHERE equip_group_num  = '{$dealer_group}' ";
@@ -369,177 +542,44 @@ $count3 = 0;
       
           while ($row = mysqli_fetch_array($result_set)) {
               $x = $row['equip_index'];
-              if(isset($_POST[$x])){
-                $testOptions[] = $_POST[$x];
-              }
-              
-
-              $test = strchr($audio_color_liked,$x);
-
-              if(!empty($test)){
-               $match = strchr($colorP,$x);
-               if(empty($match)){
-                 $count2--;
-               }else{
-                 $count2++;
-               }
-                 }
- 
-                 $test1 = strchr($colorP,$x);
- 
-                 if(!empty($test1)){
-               
-                  $match1 = strchr($audio_color_liked,$x);
-                  if(empty($match1)){
-                    $count3--;
-                  }
-                    }
-              
-          }
-        
-          if(empty($equip)){
-              $veh_array[] = 'none';
-           }else{
-              $veh_array[] = $equip;
-           }
-     
-          
-          if($audio_options1 == 'NONE,'){
-            $options = '';
-          }else{
-            $options = $audio_options1;
-          }
-
-          if($audio_options1 == 'NONE,'){
-           
-          }else{
-            $options .= $audio_options1;
-          }
-
-       
-
-          $bothValue = $audio_options1 . $audio_options2;
-          $total1 = 0;
-          $total2 = 0;
-
-        
-
-          foreach ($testOptions as $x) {
-            $test = substr_count($bothValue,$x);
-
-            
-            if($test > 0){
              
-              $total1++;
-            }else{
-            
-             $total2--;
-            }
-
-          }
-
-         
-   
-$result1=array_diff($optionsPrim,$testOptions);
-
-$customerOpt = count($result1);
-
-
-
-$result2=array_diff($testOptions,$optionsPrim);
-
-
-$testOpt = count($result2);
-
-
-          $count = 0;
-
-          if($typeVehicle == $audio_vehicle_type){
-            $count + 2;
-          }else{
-            $count - 2;
-          }
-
-          if($price == $audio_price){
-            $count++;
-          }else{
-            $count--;
-          }
-
-          if($payment == $audio_payment){
-            $count++;
-          }else{
-            $count--;
-          }
-
-          if($miles == $audio_miles ){
-            $count++;
-          }else{
-            $count--;
-          }
-
-  $count3 = 0;      
-  $count2 = 0;
-          foreach ($colors_array as $x) {
-            $test = strchr($audio_color_liked,$x);
-
-             if(!empty($test)){
-              $match = strchr($colorP,$x);
-              if(empty($match)){
-                $count2--;
+              if(empty($_POST[$x])){ 
+               
+                continue;
               }else{
-                $count2++;
+                 $testOptions[] = $_POST[$x];
+                // $tOptions .= $_POST[$x] . ', ';
               }
-                }
-
-                $test1 = strchr($colorP,$x);
-
-                if(!empty($test1)){
-              
-                 $match1 = strchr($audio_color_liked,$x);
-                 if(empty($match1)){
-                   $count3--;
-                 }
-                   }
-         
+             
           }
+          
+            foreach ($testOptions as $value) {
+           $test = str_contains($options, $value);
+           if($test == 1){
+            $points = $points + 1;
+            $rightAnswer .= ($value) .', ';
+           }else{
+           $points = $points - 1;
+            $wrongAnswer .= ($value) . ', ';
+           }
+        }
+          
+           $_SESSION['equipmentRight'] = "Right Equipment Answer: " . $rightAnswer;
+
          
-          $count3 = 0;      
-          $count2 = 0;
-                  foreach ($colors_array as $x) {
-                    $test = strchr($audio_color_dislike,$x);
-        
-                     if(!empty($test)){
-                      
-                      $match = strchr($colorP,$x);
-                      if(empty($match)){
-                        $count2--;
-                      }else{
-                        $count2++;
-                      }
-                        }
-        
-                        $test1 = strchr($colorP,$x);
-        
-                        if(!empty($test1)){
-                         
-                         
-                         $match1 = strchr($audio_color_liked,$x);
-                         if(empty($match1)){
-                           $count3--;
-                         }
-                           }
-                 
-                  }
-                 
+            $_SESSION['equipmentWrong'] = "Wrong Equipment Answer: " . $wrongAnswer;
 
-                  $total = $cust_points + $total1 + $total2 + $countPrice + $countPayment + $countMiles + $count2 + $count3;
+            $_SESSION['equipmentAll'] = "All Equipment Options Requested: " . $options;
 
-                  mysqli_query($con, "UPDATE customer_data SET cust_points = '$total'
-                  WHERE cust_id  = '$cust_id' ");
+   
+            $_SESSION['equipmentPoints'] = 'Equipment Points: ' . $points;
 
-    $testPage = '/name.php'; //For Production
-   //$testPage = '/toolbox/toolbox2/name.php'; //For Test
+            $_SESSION['aPoints'] = $allpoins;
+            $_SESSION['allPoins'] = 'All Points: ' . $allpoins;
+
+}
+ // $testPage = '/name.php'; //For Production
+   $testPage = '/toolbox/toolbox2/name.php'; //For Test
 
    // $program = "name.php";
    // $testPage =  test_production($program);
@@ -548,11 +588,13 @@ $testOpt = count($result2);
   $find = $_SESSION['find'];
   header("Location: $testPage?find=$find");
   exit;
-        
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+
   
 
-}
-}
+
+
 
   /////////////////////////////////////////////////////////////////////////////////
 
@@ -561,8 +603,9 @@ $testOpt = count($result2);
       $typeVehicle = $_POST['typeVehicle'];
       $typeVehicle_arr[] = "\n<option value=\"$typeVehicle\">$typeVehicle</option>\n";
   } else {
-      $typeVehicle_arr[] = "\n<option value=\"$blank\">$blank</option>\n";
+    //  $typeVehicle_arr[] = "\n<option value=\"$blank\">$blank</option>\n";
   }
+  $typeVehicle_arr[] = "\n<option value=\"$blank\">$blank</option>\n";
   $place = 'Wagon';
   $typeVehicle_arr[] = "\n<option value=\"$place\">$place</option>\n";
   

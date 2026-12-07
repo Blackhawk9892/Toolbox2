@@ -172,6 +172,8 @@ if (isset($_POST['submit'])) {
   }
  
   if (!empty($errors)) {
+
+
  
     foreach ($errors as $value) {
         $_SESSION['errors'] = "<div class=\"errors\">$value</div>";
@@ -189,14 +191,13 @@ if (isset($_POST['submit'])) {
  
 
    if($cust_male_name == $Male){
-      $malePoints = 3;
-     // $malePoints+ = 3;
+      $malePoints = 3;    
     }else{
       $malePoints = -3;
-    //  $malePoints- = -3;
+   
     }
+$_SESSION['male'] = 'Customer Male Name: ' . $cust_male_name . ' ' . ' Selected Male Name: ' . $Male . ' ' . ' Points: ' . $malePoints;
 
- 
 
     if($cust_female_name == $Female){
       $femalePoints = 3;
@@ -204,8 +205,14 @@ if (isset($_POST['submit'])) {
       $femalePoints = -3;
     }
   
-     $total = $malePoints + $femalePoints + $cust_points;
+    $_SESSION['female'] = 'Customer Female Name: ' . $cust_female_name . ' ' . ' Selected Female Name: ' . $Female . ' ' . ' Points: ' . $femalePoints;
+     $total = $malePoints + $femalePoints ;
+    $_SESSION['nameTotal']  = 'Name Points ' . $total ;
+    // $nameTotal = $_SESSION['nameTotal'];
+      $allPoints = $_SESSION['allPoins'] ;
 
+     $totalPoints = $total +  $_SESSION['aPoints'] ;
+      $_SESSION['totalPoints']  = 'Total Points: ' . $totalPoints;
 
 
   mysqli_query($con, "UPDATE customer_data SET cust_points = '$total'

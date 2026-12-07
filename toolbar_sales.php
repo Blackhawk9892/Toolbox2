@@ -242,6 +242,10 @@ $tb_program = 'service_interduction.php?type=service';
 $tb_descrip = "Service Customer";
 $sales_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
 
+$tb_program = 'wisconsin_salesperson_test_150.php?utm_source=chatgpt.com ' ;
+$tb_descrip = "Wisconsin Salesperson Test";
+$sales_array[] = "<li><a href=$tb_program>$tb_descrip  </a></li>\n";
+
  
 $toolbar = 'yes';
 $tb_program = 'vehicle_worksheet.php';
