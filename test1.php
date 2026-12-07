@@ -56,7 +56,7 @@ session_start();
 if(isset($_COOKIE["userId"])){
     $userId = $_COOKIE["userId"];
   
-  
+ 
     
   $emp_arry = Employee($userId);
   $first = $emp_arry[0];
@@ -313,7 +313,7 @@ if($price == 0 || $price == ''){
  
    $points = 0;
    
-  
+
 
 if($payment == 0 || $payment == ''){
      $points = $points + 0;
@@ -331,7 +331,6 @@ if($payment == 0 || $payment == ''){
      $totalPoints = $totalPoints + $points;
     
  $_SESSION['paymentAnswer'] = ' PAYMENT, The Answer: ' . $audio_payment . ' Your Answer: ' . $payment . ' *** Points: ' . $points;
-
 
 
   $points = 0;
@@ -395,7 +394,7 @@ $count3 = 0;
        $query = "SELECT * ";
        $query .= "FROM audio ";
        $query .= "WHERE audio_id = '{$cust_secondary}' ";
-      
+     
     
        $result_set = mysqli_query($con, $query)
                or die('Query failed408: ' . mysqli_error($con));
@@ -404,18 +403,10 @@ $count3 = 0;
            $audio_id  = $row['audio_id'];
            $audio_reply2 = $row['audio_reply'];
            $audio_options2 = $row['audio_options'];
-          
+
+      
+ 
         
-$test = str_contains($audio_options2, "NONE");
-
-         if($test != 1){
-           $options .= $audio_options2;
-         
-          }
-
-        
-
-         
          
           ///////////////////////////////////Preferred Colors////////////////////////////
          
@@ -435,11 +426,8 @@ $i=0;
 
           if(isset($_POST[$x])){
             $value = $_POST[$x];
-          $test = str_contains($audio_color_liked,$value);
-              
-
-            
-           if($test == 1){
+                         
+           if (strpos($audio_color_liked, $value) == true) {
                 $like .= " " . $_POST[$x];
                 $likePoints = $likePoints + 1; 
                  $points = $points + 1;
@@ -470,7 +458,7 @@ $i=0;
 $allpoins = $totalPoints + $totalPoints;
 ////////////////////////////////Avoid Colors///////////////////////////////
 
-         
+        
 $dislikeColor_array = explode(",",$audio_color_dislike);
 $points = 0;
 
@@ -485,18 +473,9 @@ $i=0;
       foreach ($avoid_colors_array as $x) {
 
           if(isset($_POST[$x])){
-           $value = $_POST[$x];
-      
-          $test = str_contains($audio_color_dislike,$value);
+           $value = $_POST[$x];         
               
- 
-
-           
-
-         
-         
-              
-           if($test == 1){
+           if (strpos($audio_color_dislike, $value) == true) {
                 $like .= " " . $_POST[$x];
                 $likePoints = $likePoints + 1; 
                  $points = $points + 1;
@@ -511,7 +490,7 @@ $i=0;
        
           
       }
-    
+  
       
       $_SESSION['likePoints2'] = 'Totals For Requested: ' . $likePoints;
      
@@ -554,8 +533,9 @@ $tOptions = '';
           }
           
             foreach ($testOptions as $value) {
-           $test = str_contains($options, $value);
-           if($test == 1){
+     
+
+           if (strpos($options, $value) == true) {
             $points = $points + 1;
             $rightAnswer .= ($value) .', ';
            }else{
@@ -577,8 +557,9 @@ $tOptions = '';
             $_SESSION['aPoints'] = $allpoins;
             $_SESSION['allPoins'] = 'All Points: ' . $allpoins;
 
-}
-  $testPage = '/name.php'; //For Production
+
+
+  $testPage = 'name.php'; //For Production
    //$testPage = '/toolbox/toolbox2/name.php'; //For Test
 
    // $program = "name.php";
@@ -588,6 +569,7 @@ $tOptions = '';
   $find = $_SESSION['find'];
   header("Location: $testPage?find=$find");
   exit;
+  }
 }
 ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
