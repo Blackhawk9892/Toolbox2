@@ -161,9 +161,17 @@ $tb_descrip = 'Worksheet';
 
 $mantenance_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
 
+$tb_program = 'check_php.php';
+$tb_descrip = 'Test Environment';
+ 
+
+$mantenance_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
+
    }
 
    if($position == "PFD" or $position == "Manager"){
+
+
 
 $tb_program = 'employee_points.php';
 $tb_descrip = 'Employee Points';
