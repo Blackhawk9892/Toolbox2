@@ -231,16 +231,64 @@ Add Dealer to stock tag program
                         $_POST['option16'] = $option16;
                         $option16 = replaceApostrophes($option16);
                 }
-                
-                 
-       
 
 
+                if(empty($_POST['option17'])){
+                       $option17 = ' ';
+                }else{
+                        $option17 = strtoupper($_POST['option17']);
+                        $_POST['option17'] = $option17;
+                        $option17 = replaceApostrophes($option17);
+                }
 
+                if(empty($_POST['option18'])){
+                       $option18 = ' ';
+                }else{
+                        $option18 = strtoupper($_POST['option18']);
+                        $_POST['option18'] = $option18;
+                        $option18 = replaceApostrophes($option18);
+                }
 
+                if(empty($_POST['option19'])){
+                       $option19 = ' ';
+                }else{
+                        $option19 = strtoupper($_POST['option19']);
+                        $_POST['option19'] = $option19;
+                        $_POST['option19'] = replaceApostrophes($option19);
+                }
 
+                if(empty($_POST['option20'])){
+                       $option20 = ' ';
+                }else{
+                        $option20 = strtoupper($_POST['option20']);
+                        $_POST['option20'] = $option13;
+                        $option20 = replaceApostrophes($option20);
+                }
 
-  
+                if(empty($_POST['option21'])){
+                       $option21 = ' ';
+                }else{
+                        $option21 = strtoupper($_POST['option21']);
+                        $_POST['option21'] = $option21;
+                        $option21 = replaceApostrophes($option21);
+                }
+
+                if(empty($_POST['option22'])){
+                       $option22 = ' ';
+                }else{
+                        $option22 = strtoupper($_POST['option22']);
+                        $_POST['option22'] = $option22;
+                        $option22 = replaceApostrophes($option22);
+                }
+
+                if(empty($_POST['option23'])){
+                       $option23 = ' ';
+                }else{
+                        $option23 = strtoupper($_POST['option23']);
+                        $_POST['option23'] = $option23;
+                        $option23 = replaceApostrophes($option23);
+                }
+ 
 
                 if (!empty($errors)) {
 
@@ -248,10 +296,7 @@ Add Dealer to stock tag program
                         echo "<div class=\"errors\">$value</div>";
                     }
                 } else {
-                   
-                   
-
-
+ 
                     $sql = "INSERT INTO vehicle(vehicle_dealer_group, vehicle_company,
                      vehicle_stock_num, vehicle_year, vehicle_make,
                      vehicle_model, vehicle_trim, vehicle_miles, vehicle_engine, vehicle_drive, vehicle_interior, vehicle_color,
@@ -262,7 +307,8 @@ Add Dealer to stock tag program
 
               VALUES('$comp_group','$dealer_id','$stock','$year','$make','$model','$trim','$miles','$engine','$drive','$interior','$exterior',
               '$option1','$option2','$option3','$option4','$option5','$option6','$option7','$option8',
-              '$option9','$option10','$option11','$option12','$option13','$option14','$option15','$option16')";
+              '$option9','$option10','$option11','$option12','$option13','$option14','$option15','$option16','$option17','$option18','$option19',
+              '$option20','$option21','$option22','$option23')";
 
 
                     if (!mysqli_query($con, $sql)) {
@@ -337,7 +383,7 @@ Add Dealer to stock tag program
                                 <input type="number" name="miles" size="11" value="<?php if (isset($_POST['miles'])) echo $_POST['miles'] ?>"	/>
 
                          <tr><td>Engine:</td><td>
-                                <input type="text" name="engine" size="30" value="<?php if (isset($_POST['engine'])) echo $_POST['engine'] ?>"	/>
+                                <input type="text" name="engine" size="60" value="<?php if (isset($_POST['engine'])) echo $_POST['engine'] ?>"	/>
 
                         <tr><td>Drive Type:</td><td>
                                 <input type="text" name="drive" size="30" value="<?php if (isset($_POST['drive'])) echo $_POST['drive'] ?>"	/>
@@ -398,7 +444,27 @@ Add Dealer to stock tag program
                         <tr><td>Option 16:</td><td>
                                 <input type="text" name="option16" size="30" value="<?php if (isset($_POST['option16'])) echo $_POST['option16'] ?>"	/>  
                                 
+                            <tr><td>Option 17:</td><td>
+                                <input type="text" name="option17" size="30" value="<?php if (isset($_POST['option10'])) echo $_POST['option10'] ?>"	/> 
+                        
+                        <tr><td>Option 18:</td><td>
+                                <input type="text" name="option18" size="30" value="<?php if (isset($_POST['option11'])) echo $_POST['option11'] ?>"	/> 
                                 
+                        <tr><td>Option 19:</td><td>
+                                <input type="text" name="option19" size="30" value="<?php if (isset($_POST['option12'])) echo $_POST['option12'] ?>"	/>  
+                                
+                        <tr><td>Option 20:</td><td>
+                                <input type="text" name="option20" size="30" value="<?php if (isset($_POST['option13'])) echo $_POST['option13'] ?>"	/>  
+
+                        <tr><td>Option 21:</td><td>
+                                <input type="text" name="option21" size="30" value="<?php if (isset($_POST['option14'])) echo $_POST['option14'] ?>"	/>  
+
+                        <tr><td>Option 22:</td><td>
+                                <input type="text" name="option22" size="30" value="<?php if (isset($_POST['option15'])) echo $_POST['option15'] ?>"	/>  
+
+                        <tr><td>Option 23:</td><td>
+                                <input type="text" name="option23" size="30" value="<?php if (isset($_POST['option16'])) echo $_POST['option16'] ?>"	/>  
+                                     
                                 
                                  
                                 

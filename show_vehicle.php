@@ -96,7 +96,7 @@ $vehicle_description = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_mode
             echo "          <h1>Show Vehicle Stock Number $stock</h1>\n";
             echo "</center>\n";
 
-            echo "<h1>Vehicle Description:</h1>\n";
+            echo "<h1 style='color:Tomato;'>Vehicle Description:</h1>\n";
             echo "<h2>$vehicle_description</h2>\n";
 
             if(isset($row['vehicle_miles'])){
@@ -130,7 +130,7 @@ $vehicle_description = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_mode
               $vehicle_interior = $row['vehicle_interior'];
               echo "<h3>Interior: $vehicle_interior</h3>\n";
             }
-echo "<h2> Vehicle Options:</h2>\n";
+echo "<h1 style='color:Tomato;'> Vehicle Options:</h1>\n";
             for ($x = 1; $x <= 16; $x++) {
               $vOption = "vehicle_option" . $x ;
                       
