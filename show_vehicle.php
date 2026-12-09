@@ -94,6 +94,8 @@ $vehicle_description = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_mode
 
             echo " <center>  \n";
             echo "          <h1>Show Vehicle Stock Number $stock</h1>\n";
+            echo "          <h2><a href=vehicle_edit.php?stock=$stock>Edit Vehicle Information</a></h2>\n";
+
             echo "</center>\n";
 
             echo "<h1 style='color:Tomato;'>Vehicle Description:</h1>\n";
@@ -114,6 +116,11 @@ $vehicle_description = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_mode
               echo "<h3>Vehicle drivetrain: $vehicle_drive</h3>\n";
             }
 
+             if(isset($row['vehicle_body_type'])){
+              $vehicle_body_type = $row['vehicle_body_type'];
+              echo "<h3>Vehicle Body Type: $vehicle_body_type</h3>\n";
+            }
+
              if(isset($row['vehicle_transmission'])){
               $vehicle_transmission = $row['vehicle_transmission'];
               echo "<h3>Vehicle Transmission: $vehicle_transmission</h3>\n";
@@ -131,7 +138,7 @@ $vehicle_description = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_mode
               echo "<h3>Interior: $vehicle_interior</h3>\n";
             }
 echo "<h1 style='color:Tomato;'> Vehicle Options:</h1>\n";
-            for ($x = 1; $x <= 16; $x++) {
+            for ($x = 1; $x <= 23; $x++) {
               $vOption = "vehicle_option" . $x ;
                       
               if(empty($row[$vOption])){

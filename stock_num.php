@@ -62,6 +62,7 @@ $emp_id = $emp_arry[3];
 $dealer_id = $emp_arry[4];
 $name = $first . ' ' . $last;
 }
+
 if (isset($_POST['submit'])) {
 
          if(empty($_POST['stock'])){
@@ -108,13 +109,41 @@ echo $query;
    
   }
 }
+ 
+        $rows[] = "\n<table width='100%'><tr><td width = 10px>Stock Number</td></table></div>\n";
+$checkModle = '';
+
+        $query = "SELECT * ";
+        $query .= "FROM vehicle ";
+        $query .= "WHERE vehicle_company = '{$dealer_id}' ";
+            
+        $query .= "ORDER BY vehicle_make, vehicle_model";
+
+
+        $result_set = mysqli_query($con, $query)
+                or die('Query failed: ' . mysql_error());
+
+        while ($row = mysqli_fetch_array($result_set)) { // start while
+
+            $vehicle_index = $row['vehicle_index'];      
+            $vehicle_stock_num = $row['vehicle_stock_num'];
+            $vehicle_year = $row['vehicle_year'];
+            $vehicle_make = $row['vehicle_make'];
+            $vehicle_model = $row['vehicle_model'];
+            $vehicle_trim = $row['vehicle_trim'];
+            $vehicle = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_model . ' ' . $vehicle_trim ;
+
+           $bid_satus = 'Offer';
+           $rows[] = "\n<div id=\"$bid_satus\"><a href=show_vehicle.php?stock=$vehicle_stock_num><table width='100%'><tr><td width = 300px>$vehicle_stock_num</td> <td>$vehicle</td></tr></table></a> </div>";
+       }
+      
 
 require("toolbar_sales.php");
   ?>
 
      <form action="stock_num.php" method="post">
 
-                <center>
+<center>
                   <h2>Enter Stock Number</h2> 
                     <table>
                      
@@ -130,4 +159,24 @@ require("toolbar_sales.php");
                
                     <input type="submit" name="submit" value="Submit"/>
 
-                                <center>
+</center>
+
+
+      <div id="content">
+                <?php
+              
+
+
+                $result = count($rows);
+                $count = 0;
+
+                while ($count < $result) {
+                    $load = $rows[$count];
+                    echo $load;
+
+                    $count++;
+                }
+                ?>
+
+
+        </div>

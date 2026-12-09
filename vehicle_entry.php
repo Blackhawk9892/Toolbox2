@@ -93,6 +93,13 @@ Add Dealer to stock tag program
                      $_POST['drive'] = $drive;
                 }
 
+                 if(empty($_POST['body'])){
+                     $body = ' ';  
+                }else{
+                     $body = strtoupper($_POST['body']);
+                     $_POST['body'] = $body;
+                }
+
                 if(empty($_POST['exterior'])){
                      $exterior = ' ';  
                 }else{
@@ -299,13 +306,13 @@ Add Dealer to stock tag program
  
                     $sql = "INSERT INTO vehicle(vehicle_dealer_group, vehicle_company,
                      vehicle_stock_num, vehicle_year, vehicle_make,
-                     vehicle_model, vehicle_trim, vehicle_miles, vehicle_engine, vehicle_drive, vehicle_interior, vehicle_color,
+                     vehicle_model, vehicle_trim, vehicle_miles, vehicle_engine, vehicle_drive,	vehicle_body_type, vehicle_interior, vehicle_color,
                      vehicle_option1, vehicle_option2, vehicle_option3, vehicle_option4,
                      vehicle_option5, vehicle_option6, vehicle_option7, vehicle_option8,
                      vehicle_option9, vehicle_option10, vehicle_option11, vehicle_option12,
                      vehicle_option13, vehicle_option14, vehicle_option15, vehicle_option16) 
 
-              VALUES('$comp_group','$dealer_id','$stock','$year','$make','$model','$trim','$miles','$engine','$drive','$interior','$exterior',
+              VALUES('$comp_group','$dealer_id','$stock','$year','$make','$model','$trim','$miles','$engine','$drive','$body','$interior','$exterior',
               '$option1','$option2','$option3','$option4','$option5','$option6','$option7','$option8',
               '$option9','$option10','$option11','$option12','$option13','$option14','$option15','$option16','$option17','$option18','$option19',
               '$option20','$option21','$option22','$option23')";
@@ -388,6 +395,9 @@ Add Dealer to stock tag program
                         <tr><td>Drive Type:</td><td>
                                 <input type="text" name="drive" size="30" value="<?php if (isset($_POST['drive'])) echo $_POST['drive'] ?>"	/>
 
+                        <tr><td>Body Type:</td><td>
+                                <input type="text" name="body" size="30" value="<?php if (isset($_POST['body'])) echo $_POST['body'] ?>"	/>
+
                          <tr><td>Exterior:</td><td>
                                 <input type="text" name="exterior" size="30" value="<?php if (isset($_POST['exterior'])) echo $_POST['exterior'] ?>"	/>
 
@@ -445,25 +455,25 @@ Add Dealer to stock tag program
                                 <input type="text" name="option16" size="30" value="<?php if (isset($_POST['option16'])) echo $_POST['option16'] ?>"	/>  
                                 
                             <tr><td>Option 17:</td><td>
-                                <input type="text" name="option17" size="30" value="<?php if (isset($_POST['option10'])) echo $_POST['option10'] ?>"	/> 
+                                <input type="text" name="option17" size="30" value="<?php if (isset($_POST['option17'])) echo $_POST['option17'] ?>"	/> 
                         
                         <tr><td>Option 18:</td><td>
-                                <input type="text" name="option18" size="30" value="<?php if (isset($_POST['option11'])) echo $_POST['option11'] ?>"	/> 
+                                <input type="text" name="option18" size="30" value="<?php if (isset($_POST['option18'])) echo $_POST['option18'] ?>"	/> 
                                 
                         <tr><td>Option 19:</td><td>
-                                <input type="text" name="option19" size="30" value="<?php if (isset($_POST['option12'])) echo $_POST['option12'] ?>"	/>  
+                                <input type="text" name="option19" size="30" value="<?php if (isset($_POST['option19'])) echo $_POST['option19'] ?>"	/>  
                                 
                         <tr><td>Option 20:</td><td>
-                                <input type="text" name="option20" size="30" value="<?php if (isset($_POST['option13'])) echo $_POST['option13'] ?>"	/>  
+                                <input type="text" name="option20" size="30" value="<?php if (isset($_POST['option20'])) echo $_POST['option20'] ?>"	/>  
 
                         <tr><td>Option 21:</td><td>
-                                <input type="text" name="option21" size="30" value="<?php if (isset($_POST['option14'])) echo $_POST['option14'] ?>"	/>  
+                                <input type="text" name="option21" size="30" value="<?php if (isset($_POST['option21'])) echo $_POST['option21'] ?>"	/>  
 
                         <tr><td>Option 22:</td><td>
-                                <input type="text" name="option22" size="30" value="<?php if (isset($_POST['option15'])) echo $_POST['option15'] ?>"	/>  
+                                <input type="text" name="option22" size="30" value="<?php if (isset($_POST['option22'])) echo $_POST['option22'] ?>"	/>  
 
                         <tr><td>Option 23:</td><td>
-                                <input type="text" name="option23" size="30" value="<?php if (isset($_POST['option16'])) echo $_POST['option16'] ?>"	/>  
+                                <input type="text" name="option23" size="30" value="<?php if (isset($_POST['option23'])) echo $_POST['option23'] ?>"	/>  
                                      
                                 
                                  
