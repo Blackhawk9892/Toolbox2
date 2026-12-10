@@ -310,7 +310,9 @@ Add Dealer to stock tag program
                      vehicle_option1, vehicle_option2, vehicle_option3, vehicle_option4,
                      vehicle_option5, vehicle_option6, vehicle_option7, vehicle_option8,
                      vehicle_option9, vehicle_option10, vehicle_option11, vehicle_option12,
-                     vehicle_option13, vehicle_option14, vehicle_option15, vehicle_option16) 
+                     vehicle_option13, vehicle_option14, vehicle_option15, vehicle_option16,
+                     vehicle_option17, vehicle_option18, vehicle_option19, vehicle_option20,
+                     vehicle_option21, vehicle_option22, vehicle_option23) 
 
               VALUES('$comp_group','$dealer_id','$stock','$year','$make','$model','$trim','$miles','$engine','$drive','$body','$interior','$exterior',
               '$option1','$option2','$option3','$option4','$option5','$option6','$option7','$option8',
