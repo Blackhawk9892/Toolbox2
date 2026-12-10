@@ -111,6 +111,10 @@ Add Dealer to stock tag program
                 if(empty($_POST['interior'])){
                         $interior = ' ';
                 }else{
+                     $interior = strtoupper($_POST['interior']);
+                     $_POST['interior'] = $interior;
+                     $interior = replaceApostrophes($interior);
+                }
                 if(empty($_POST['option1'])){
                        $option1 = ' ';
                 }else{
@@ -330,7 +334,7 @@ Add Dealer to stock tag program
                    
                 }
             }
-            }   
+               
 
 
 
