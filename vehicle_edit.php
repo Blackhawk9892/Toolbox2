@@ -55,7 +55,11 @@ Add Dealer to stock tag program
             $stock = $_SESSION["stock"];
             }
 
-             
+            if(isset($_POST['back'])){
+               header("Location: show_vehicle.php?stock=$stock");
+                        exit; 
+            }
+              
 
             echo " <center>  \n";
             echo "          <h1>Vehicle Edit </h1>\n";
@@ -935,6 +939,9 @@ $stmt->close();
 
                
                     <input type="submit" name="update" value="Update"/>
+                     <br />
+                <br />
+                <input type="submit" name="back" value="Back"/>
                      <br />
                 <br />
 
