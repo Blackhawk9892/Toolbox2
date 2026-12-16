@@ -85,6 +85,9 @@ $name = $first . ' ' . $last;
                       if (!mysqli_query($con, $sql)) {
                           die('Error veh_voice 90: ' . mysqli_error($con));
                       }
+                      $value = "Completion request has been received";
+                      
+                      echo "<div class=\"errors\">$value</div>";
             }
 
 $query = "SELECT * ";
