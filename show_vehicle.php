@@ -76,6 +76,17 @@ $name = $first . ' ' . $last;
             $stock = $_SESSION["stock"];
             }
 
+             if(isset($_POST["info"])){
+
+              $sql = "INSERT INTO not_complete(nc_stock_num, nc_completed,nc_dealer_id) 
+                VALUES('$stock','no','$dealer_id ')";
+  
+  
+                      if (!mysqli_query($con, $sql)) {
+                          die('Error veh_voice 90: ' . mysqli_error($con));
+                      }
+            }
+
 $query = "SELECT * ";
 $query .= "FROM vehicle ";
 $query .= "WHERE vehicle_stock_num   = '{$stock}' ";
@@ -95,7 +106,8 @@ $vehicle_description = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_mode
             echo " <center>  \n";
             echo "          <h1>Show Vehicle Stock Number $stock</h1>\n";
             echo "          <h2><a href=vehicle_edit.php?stock=$stock>Edit Vehicle Information</a></h2>\n";
-
+            echo "<form action=\"show_vehicle.php\" method=\"post\">";
+           echo " <input type=\"submit\" name=\"info\" value=\"Vehicle information not complete\"/>";
             echo "</center>\n";
 
             echo "<h1 style='color:Tomato;'>Vehicle Description:</h1>\n";
@@ -314,7 +326,7 @@ if (!empty($json)) {
 
     echo '</form>';
 }
-
+ 
 /////////////////////////////////////////////////
 // END TOP 5 COMPETITION SECTION
 /////////////////////////////////////////////////

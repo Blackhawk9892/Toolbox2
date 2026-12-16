@@ -187,6 +187,12 @@ $tb_program = 'select_employee.php';
 $tb_descrip = 'Employee Maintenance';
 
 $mantenance_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
+
+$tb_program = 'complete.php';
+$tb_descrip = 'Complete Vehicle Information';
+
+$mantenance_array[] = "<li><a href=$tb_program>$tb_descrip</a></li>\n";
+
    }
 
    if($position == "PFD" or $position == "Corporate"){
