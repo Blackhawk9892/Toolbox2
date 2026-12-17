@@ -16,12 +16,20 @@
 */
 
 
-set_time_limit(300);
-ini_set('max_execution_time', '300');
-ini_set('max_input_time', '300');
-ini_set('memory_limit', '256M');
 
+// PHP execution settings
+set_time_limit(600);
+ini_set('max_execution_time', '600');
+ini_set('memory_limit', '512M');
+
+// Error handling
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
+// JSON response
 header('Content-Type: application/json; charset=utf-8');
+
 
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
