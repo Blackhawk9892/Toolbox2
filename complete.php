@@ -64,16 +64,16 @@ $_SESSION['page'] = 'select_employee.php';
 
 
         $bid_satus = 'sold';
-         $rows[] = "\n<table width='100%'><tr><td width = 20px>Stock Number</td><td width = 40px>Date and Time</tr></table></div>\n";
+         $rows[] = "\n<table width='100%'><tr><td width = 100px>Stock Number1</td><td width = 100px>Date and Time</td><td>Dealer</td></tr></table></div>\n";
 
-      
+    
         
 
        
 $compl = 'no';
 
   $bid_satus = 'sold';
-         $rows[] = "\n<table width='100%'><tr><td width = 20px>Stock Number</td></table></div>\n";
+         $rows[] = "\n<table width='100%'><tr><td width = 100px>Stock Number</td></table></div>\n";
         
         $query = "SELECT * ";
         $query .= "FROM not_complete "; 
@@ -100,9 +100,10 @@ $compl = 'no';
            }*/
 
              $bid_satus = 'photos';
+          //  $rows[] = "\n<div id=\"$bid_satus\"><a href=complete.php?index=$nc_index><table><tr><td width = 100px>$nc_stock_num</td> <td>$nc_date</td></tr></table></a> </div>";
          $rows[] = "\n<div id=\"$bid_satus\"><table width='100%'><tr><td width = 20px> $nc_stock_num</td></table></div>\n";
             $bid_satus = 'offer';
-            $rows[] = "\n<div id=\"$bid_satus\"><a href=complete.php?index=$nc_index><table><tr><td width = 300px>$nc_stock_num</td> <td>$nc_date</td></tr></table></a> </div>";
+            $rows[] = "\n<div id=\"$bid_satus\"><a href=complete.php?index=$nc_index><table><tr><td width = 100px>$nc_stock_num</td> <td width = 100px>$nc_date</td> <td>$nc_dealer_id</td></tr></table></a> </div>";
            
        }
    
