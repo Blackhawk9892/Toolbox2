@@ -111,6 +111,7 @@ $vehicle_description = $vehicle_year . ' ' . $vehicle_make . ' ' . $vehicle_mode
             echo "          <h2><a href=vehicle_edit.php?stock=$stock>Edit Vehicle Information</a></h2>\n";
             echo "<form action=\"show_vehicle.php\" method=\"post\">";
            echo " <input type=\"submit\" name=\"info\" value=\"Vehicle information not complete\"/>";
+           echo "</form>\n";
             echo "</center>\n";
 
             echo "<h1 style='color:Tomato;'>Vehicle Description:</h1>\n";
